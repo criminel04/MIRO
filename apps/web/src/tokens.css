@@ -1,0 +1,47 @@
+/* SITEBID PRO 3.1 design tokens. Every colour, size, radius, shadow and duration used by the UI comes from here.
+   Light and dark are both first-class; the user can force either, otherwise the OS preference applies.
+   The platform-owner console swaps only the --brand ramp (data-realm="owner") so the two products stay coherent but clearly distinct. */
+:root{
+  /* type scale (1.125 ratio, 15px base) */
+  --font:"Inter var",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Naskh Arabic","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --fs-xs:.75rem;--fs-sm:.8125rem;--fs-base:.9375rem;--fs-md:1.0625rem;--fs-lg:1.25rem;--fs-xl:1.5rem;--fs-2xl:1.875rem;--fs-3xl:2.375rem;
+  --lh-tight:1.2;--lh-base:1.5;--fw-reg:430;--fw-med:550;--fw-semi:650;--fw-bold:750;
+  /* spacing (4px grid) */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;
+  /* radius */
+  --r-xs:6px;--r-sm:8px;--r-md:10px;--r:12px;--r-lg:16px;--r-pill:999px;
+  /* motion */
+  --ease:cubic-bezier(.2,.7,.2,1);--ease-in:cubic-bezier(.4,0,1,1);--dur-fast:120ms;--dur:200ms;--dur-slow:380ms;
+  /* brand ramp (customer workspace: "current" teal) */
+  --brand-50:#ecfeff;--brand-100:#cff6fb;--brand-200:#a5eaf3;--brand-400:#22b8d6;--brand-500:#0b9bb8;--brand-600:#0e7490;--brand-700:#115e76;--brand-800:#134d62;--brand-900:#0f3a4b;
+  --brand:var(--brand-600);--brand-hover:var(--brand-700);--on-brand:#fff;--brand-soft:color-mix(in srgb,var(--brand) 12%,transparent);--brand-ring:color-mix(in srgb,var(--brand) 38%,transparent);
+  /* surfaces */
+  --bg:#f3f6f9;--panel:#fff;--panel2:#eef2f6;--panel3:#e6ecf2;--text:#0f1b2d;--muted:#51617a;--line:#dde4ec;--line-strong:#c5d0dc;
+  --side-bg:#0c1a2b;--side-text:#b9c7da;--side-text-strong:#fff;--side-hover:rgba(255,255,255,.07);--side-line:rgba(255,255,255,.09);
+  /* status */
+  --good:#157347;--goodbg:#e3f5ea;--warn:#9a5b00;--warnbg:#fff1d4;--bad:#b42318;--badbg:#fde8e6;--info:#1d5fb4;--infobg:#e4eefb;
+  /* data-viz categorical palette (checked for contrast on --panel; always paired with labels/patterns, never colour alone) */
+  --c1:#0e7490;--c2:#d97706;--c3:#6d28d9;--c4:#15803d;--c5:#be185d;--c6:#475569;--c-forecast:#6d28d9;--c-grid:var(--line);
+  /* elevation */
+  --e1:0 1px 2px rgba(15,27,45,.06),0 1px 1px rgba(15,27,45,.04);--e2:0 2px 6px rgba(15,27,45,.07),0 8px 24px rgba(15,27,45,.06);--e3:0 12px 40px rgba(15,27,45,.18),0 2px 8px rgba(15,27,45,.08);
+  --shadow:var(--e1);color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --brand:var(--brand-400);--brand-hover:#4fcbe3;--on-brand:#031b24;
+  --bg:#08111e;--panel:#0f1a2c;--panel2:#15223a;--panel3:#1b2a45;--text:#e7eef8;--muted:#98a9c4;--line:#22314b;--line-strong:#31435f;
+  --side-bg:#060d18;--side-text:#9fb1cb;
+  --good:#52d48a;--goodbg:#0f2f1f;--warn:#f3b95a;--warnbg:#38290b;--bad:#ff8f84;--badbg:#3a1714;--info:#7db4ff;--infobg:#112848;
+  --c1:#3cc4e0;--c2:#f2b04d;--c3:#a98bff;--c4:#52d48a;--c5:#f472b6;--c6:#94a3b8;--c-forecast:#a98bff;
+  --e1:0 1px 0 rgba(255,255,255,.03) inset,0 1px 2px rgba(0,0,0,.4);--e2:0 8px 28px rgba(0,0,0,.45);--e3:0 18px 60px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --brand:var(--brand-400);--brand-hover:#4fcbe3;--on-brand:#031b24;
+  --bg:#08111e;--panel:#0f1a2c;--panel2:#15223a;--panel3:#1b2a45;--text:#e7eef8;--muted:#98a9c4;--line:#22314b;--line-strong:#31435f;
+  --side-bg:#060d18;--side-text:#9fb1cb;
+  --good:#52d48a;--goodbg:#0f2f1f;--warn:#f3b95a;--warnbg:#38290b;--bad:#ff8f84;--badbg:#3a1714;--info:#7db4ff;--infobg:#112848;
+  --c1:#3cc4e0;--c2:#f2b04d;--c3:#a98bff;--c4:#52d48a;--c5:#f472b6;--c6:#94a3b8;--c-forecast:#a98bff;
+  --e1:0 1px 0 rgba(255,255,255,.03) inset,0 1px 2px rgba(0,0,0,.4);--e2:0 8px 28px rgba(0,0,0,.45);--e3:0 18px 60px rgba(0,0,0,.6);color-scheme:dark}
+/* Platform-owner realm: indigo ramp + obsidian sidebar so the operator console can never be mistaken for a customer workspace */
+:root[data-realm="owner"]{--brand-600:#5b3fd1;--brand-700:#4a31b0;--brand-400:#9b87f5;--brand:var(--brand-600);--brand-hover:var(--brand-700);--side-bg:#120d26;--c1:#5b3fd1;--c2:#d97706;--c3:#0e7490}
+@media (prefers-color-scheme:dark){:root[data-realm="owner"]:not([data-theme="light"]){--brand:#9b87f5;--brand-hover:#b3a4f8;--on-brand:#140a33;--side-bg:#0a0618;--c1:#9b87f5;--c2:#f2b04d;--c3:#3cc4e0}}
+:root[data-realm="owner"][data-theme="dark"]{--brand:#9b87f5;--brand-hover:#b3a4f8;--on-brand:#140a33;--side-bg:#0a0618;--c1:#9b87f5;--c2:#f2b04d;--c3:#3cc4e0}

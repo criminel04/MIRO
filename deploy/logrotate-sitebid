@@ -1,0 +1,10 @@
+# /etc/logrotate.d/sitebid - only needed if stdout is redirected to files (the systemd unit logs to journald; Docker uses json-file rotation in docker-compose.yml).
+/var/log/sitebid/*.log {
+  weekly
+  rotate 8
+  compress
+  delaycompress
+  missingok
+  notifempty
+  copytruncate
+}

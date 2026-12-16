@@ -1,0 +1,61 @@
+# SITEBID PRO 3.1 - application + PostgreSQL (+ optional nginx TLS proxy).
+# UNTESTED: no Docker daemon was available where this was written. Run `docker compose config` first, then `docker compose up -d --build`.
+# Every secret comes from .env (copy .env.example); nothing secret is stored in this file. `${VAR:?msg}` aborts startup when a required value is missing.
+services:
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sitebid
+      POSTGRES_USER: sitebid
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sitebid -d sitebid"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+    # no published port: only the app container reaches the database
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgres://sitebid:${POSTGRES_PASSWORD}@db:5432/sitebid
+      SITEBID_DATA_DIR: /data
+      NODE_ENV: production
+      SITEBID_ENC_KEY: ${SITEBID_ENC_KEY:?set SITEBID_ENC_KEY in .env}
+      SITEBID_TRUST_PROXY: ${SITEBID_TRUST_PROXY:-0}
+    volumes: ["appdata:/data"]          # uploaded files (local storage adapter) and logs; use SITEBID_STORAGE=s3 for object storage
+    ports: ["127.0.0.1:8080:8080"]      # loopback only; expose through the proxy below
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+
+  proxy:                                 # optional: docker compose --profile proxy up -d
+    profiles: ["proxy"]
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro   # fullchain.pem + privkey.pem (e.g. from certbot); never commit these
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+
+  backup:                                # on demand: docker compose --profile tools run --rm backup
+    profiles: ["tools"]
+    image: postgres:16-bookworm
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgres://sitebid:${POSTGRES_PASSWORD}@db:5432/sitebid
+      SITEBID_DATA_DIR: /data
+    volumes: ["appdata:/data", "./backups:/backups", "./scripts:/scripts:ro"]
+    entrypoint: ["bash", "/scripts/backup.sh", "/backups"]
+
+volumes:
+  pgdata:
+  appdata:

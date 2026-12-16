@@ -1,0 +1,44 @@
+{
+  "name": "sitebid-pro-platform",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SITEBID PRO 3.1 Enterprise: engine, API, web app. The engine and API have no third-party runtime dependencies (Node 22 built-ins only; PostgreSQL is reached through the project's own wire-protocol client). react, react-dom, d3-scale, d3-shape and esbuild are needed only to build the web bundle.",
+  "scripts": {
+    "test:engine": "node --test packages/engine/test/*.test.ts",
+    "test:api": "node --test apps/api/test/*.test.ts",
+    "test": "node --test packages/engine/test/*.test.ts apps/api/test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "build:web": "node scripts/build-web.mjs",
+    "start": "node apps/api/src/server.ts",
+    "seed": "node apps/api/src/seed-cli.ts",
+    "docs": "node scripts/gen-docs.ts",
+    "e2e": "node apps/web/e2e/run.mjs",
+    "perf": "node scripts/perf.mjs",
+    "e2e:31": "node apps/web/e2e/run31.mjs",
+    "contrast": "node scripts/contrast.mjs",
+    "perf31": "node scripts/perf31.mjs",
+    "backup": "bash scripts/backup.sh",
+    "restore": "sh scripts/restore.sh"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "d3-scale": "^4.0.2",
+    "d3-shape": "^3.2.0",
+    "d3-array": "^3.2.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright": "^1.50.0",
+    "@types/d3-scale": "^4.0.8",
+    "@types/d3-shape": "^3.1.6"
+  }
+}

@@ -1,0 +1,2 @@
+# /etc/cron.d/sitebid-backup - nightly backup at 02:15, keep 14 days. Adjust paths. Test restores with scripts/backup-verify.sh regularly.
+15 2 * * * sitebid . /etc/sitebid/env && cd /opt/sitebid && bash scripts/backup.sh /var/backups/sitebid >> /var/log/sitebid/backup.log 2>&1 && find /var/backups/sitebid -maxdepth 1 -type d -mtime +14 -exec rm -rf {} +

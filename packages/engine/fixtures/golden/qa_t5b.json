@@ -1,0 +1,327 @@
+{
+ "source": "qa_t5b.xlsx",
+ "sha256": "c95e5b51a67279dd80b17e3ff677362ebb0b180a8c9e899e2acd0942b42a7130",
+ "settings": {
+  "currency": "USD",
+  "areaUnit": "sq ft",
+  "distanceUnit": "miles",
+  "crewSize": 2,
+  "laborRate": 25,
+  "employerPct": 0.2,
+  "hoursPerCrewDay": 8,
+  "crewDayRoundStep": 0.5,
+  "travelCostPerUnit": 0.7,
+  "travelSpeed": 40,
+  "mobilizationFee": 30,
+  "machines": 1,
+  "fuelPerMachineHour": 4,
+  "wearPerMachineHour": 5,
+  "overheadPct": 0.1,
+  "overheadFixedPerJob": 50,
+  "overheadFixedPerCrewDay": 40,
+  "contingencyPct": 0.05,
+  "minMargin": 0.2,
+  "conservativeMargin": 0.3,
+  "targetMargin": 0.4,
+  "premiumMargin": 0.5,
+  "minJobCharge": 600,
+  "roundStep": 5,
+  "taxRate": 0.08,
+  "payTravelTime": true
+ },
+ "library": [
+  {
+   "name": "Driveway cleaning",
+   "unit": "sq ft",
+   "productionRate": 600,
+   "crewOverride": null,
+   "laborRateOverride": null,
+   "chemicalPerUnit": 0.004,
+   "consumablePerUnit": 0.001,
+   "minCharge": 150
+  },
+  {
+   "name": "Parking lot cleaning",
+   "unit": "sq ft",
+   "productionRate": 1200,
+   "crewOverride": null,
+   "laborRateOverride": null,
+   "chemicalPerUnit": 0.003,
+   "consumablePerUnit": 0.0008,
+   "minCharge": 400
+  },
+  {
+   "name": "Sidewalk cleaning",
+   "unit": "sq ft",
+   "productionRate": 700,
+   "crewOverride": null,
+   "laborRateOverride": null,
+   "chemicalPerUnit": 0.0035,
+   "consumablePerUnit": 0.001,
+   "minCharge": 200
+  },
+  {
+   "name": "Building exterior cleaning",
+   "unit": "sq ft",
+   "productionRate": 500,
+   "crewOverride": 3,
+   "laborRateOverride": 30,
+   "chemicalPerUnit": 0.009,
+   "consumablePerUnit": 0.0015,
+   "minCharge": 400
+  },
+  {
+   "name": "Storefront cleaning",
+   "unit": "sq ft",
+   "productionRate": 350,
+   "crewOverride": null,
+   "laborRateOverride": null,
+   "chemicalPerUnit": 0.006,
+   "consumablePerUnit": 0.002,
+   "minCharge": 300
+  },
+  {
+   "name": "Fence cleaning",
+   "unit": "sq ft",
+   "productionRate": 300,
+   "crewOverride": null,
+   "laborRateOverride": null,
+   "chemicalPerUnit": 0.007,
+   "consumablePerUnit": 0.0015,
+   "minCharge": 150
+  },
+  {
+   "name": "Metre fence",
+   "unit": "sq m",
+   "productionRate": 30,
+   "crewOverride": null,
+   "laborRateOverride": null,
+   "chemicalPerUnit": 0.07,
+   "consumablePerUnit": 0.015,
+   "minCharge": 100
+  },
+  {
+   "name": "Deck cleaning",
+   "unit": "sq ft",
+   "productionRate": 0,
+   "crewOverride": null,
+   "laborRateOverride": null,
+   "chemicalPerUnit": 0,
+   "consumablePerUnit": 0,
+   "minCharge": null
+  },
+  {
+   "name": "Fence cleaning",
+   "unit": "sq ft",
+   "productionRate": 0,
+   "crewOverride": null,
+   "laborRateOverride": null,
+   "chemicalPerUnit": 0,
+   "consumablePerUnit": 0,
+   "minCharge": null
+  }
+ ],
+ "factors": {
+  "condition": {
+   "Light": 1,
+   "Moderate": 1,
+   "Heavy": 1.25,
+   "Severe": 1.5
+  },
+  "access": {
+   "Easy": 1,
+   "Moderate": 1,
+   "Difficult": 1.2,
+   "Very difficult": 1
+  },
+  "height": {
+   "Ground level": 1,
+   "Extension pole / high reach": 1,
+   "Ladder": 1,
+   "Lift / scaffold": 1.3,
+   "Rope / specialist access": 1
+  },
+  "obstruction": {
+   "None": 1,
+   "Light": 1,
+   "Moderate": 1,
+   "Heavy": 1.25
+  }
+ },
+ "zones": [
+  {
+   "id": "z1",
+   "name": "Patio",
+   "group": "G1",
+   "service": "Sidewalk cleaning",
+   "quantity": 300,
+   "unit": "sq ft",
+   "condition": "Light",
+   "access": "Easy",
+   "height": "Ground level",
+   "obstruction": "None",
+   "waterOk": true,
+   "setupHours": 0.1,
+   "teardownHours": 0,
+   "additionalHours": 0,
+   "_waterText": "On site - adequate",
+   "_accessText": "Easy"
+  }
+ ],
+ "site": {
+  "distanceOneWay": 4
+ },
+ "extras": [],
+ "recurring": {
+  "marginUsed": 0.4,
+  "minChargeUsed": 600,
+  "profiles": [
+   {
+    "name": "Full scope",
+    "scopePct": 1,
+    "rental": 0,
+    "other": 0,
+    "expectedOnsite": 0.528571428571429,
+    "expectedDays": 0.5,
+    "expectedTrips": 1,
+    "expectedCost": 167.199642857143,
+    "expectedBid": 600,
+    "expectedDirect": 84.5214285714286
+   }
+  ]
+ },
+ "selection": {
+  "scenario": "Target",
+  "manual": null
+ },
+ "expected": {
+  "area": 300,
+  "time": {
+   "crewSize": 2,
+   "production": 0.428571428571429,
+   "setup": 0.1,
+   "teardown": 0,
+   "additional": 0,
+   "onsite": 0.528571428571429,
+   "daysDecimal": 0.0660714285714286,
+   "daysRounded": 0.5,
+   "trips": 1,
+   "roundTrip": 8,
+   "travelPerTrip": 0.2,
+   "travelHours": 0.2,
+   "onsitePH": 1.05714285714286,
+   "paidTravelPH": 0.4,
+   "totalPH": 1.45714285714286
+  },
+  "lines": {
+   "onsiteWages": 26.4285714285714,
+   "paidTravelWages": 10,
+   "employer": 7.28571428571429,
+   "chemLib": 1.05,
+   "consLib": 0.3,
+   "fuel": 1.71428571428571,
+   "wear": 2.14285714285714,
+   "vehicle": 5.6,
+   "mobilization": 30,
+   "rental": 0,
+   "other": 0,
+   "direct": 84.5214285714286,
+   "ohJob": 50,
+   "ohDay": 20,
+   "ohPct": 8.45214285714286,
+   "overhead": 78.4521428571429,
+   "contingency": 4.22607142857143,
+   "total": 167.199642857143
+  },
+  "scenarios": {
+   "conservative": {
+    "margin": 0.3,
+    "before": 238.856632653061,
+    "rounded": 240,
+    "final": 600,
+    "profit": 432.800357142857,
+    "grossMargin": 0.721333928571429,
+    "floorApplied": true
+   },
+   "target": {
+    "margin": 0.4,
+    "before": 278.666071428571,
+    "rounded": 280,
+    "final": 600,
+    "profit": 432.800357142857,
+    "grossMargin": 0.721333928571429,
+    "floorApplied": true
+   },
+   "premium": {
+    "margin": 0.5,
+    "before": 334.399285714286,
+    "rounded": 335,
+    "final": 600,
+    "profit": 432.800357142857,
+    "grossMargin": 0.721333928571429,
+    "floorApplied": true
+   }
+  },
+  "minimumQuote": 600,
+  "targetQuote": 280,
+  "health": {
+   "Inspection data entered": "OK",
+   "Measurements complete": "OK",
+   "Labor time calculated": "OK",
+   "Water & access recorded": "OK",
+   "Cost assumptions complete": "OK",
+   "Minimum job charge": "INFO",
+   "Margin vs target": "OK",
+   "Margin vs minimum acceptable": "OK",
+   "Service minimum charges": "OK",
+   "Inspection checklist": "OK",
+   "Manual bid": "OK"
+  },
+  "zoneHours": [
+   0.528571428571429,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "checklist": 1,
+  "requiredBlank": 0,
+  "servicesBelow": 0,
+  "bidStatus": "READY TO PRESENT"
+ }
+}

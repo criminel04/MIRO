@@ -1,0 +1,26 @@
+# systemd unit for a VPS install without Docker. Copy to /etc/systemd/system/sitebid.service.
+# Assumes: Node >= 22.18 at /usr/bin/node, code in /opt/sitebid, a dedicated user "sitebid", secrets in /etc/sitebid/env (chmod 600, root:sitebid 640).
+[Unit]
+Description=SITEBID PRO
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=sitebid
+Group=sitebid
+WorkingDirectory=/opt/sitebid
+EnvironmentFile=/etc/sitebid/env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning apps/api/src/server.ts
+Restart=on-failure
+RestartSec=3
+# hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sitebid
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
